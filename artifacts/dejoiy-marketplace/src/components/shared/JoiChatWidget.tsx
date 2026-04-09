@@ -49,7 +49,7 @@ const ROLE_CONFIG: Record<JoiRole, {
     badgeColor: "bg-sky-400/20 text-sky-200",
     headerGradient: "from-[#0B2D5B] to-[#1a4a8a]",
     icon: User,
-    greeting: "Hi! I'm Joi! Looking for something awesome today? I'm here to help you shop, track orders, and discover Dejoiy! 💙✨",
+    greeting: "Hi there! I'm Joi 💙 I'm here to help you find amazing products, track your orders, and make your Dejoiy experience absolutely joyful! What can I do for you? ✨",
     suggestions: ["Find products under ₹500", "Track my order", "Help with returns", "What is Dejoiy Express?"],
   },
   seller: {
@@ -58,7 +58,7 @@ const ROLE_CONFIG: Record<JoiRole, {
     badgeColor: "bg-amber-400/20 text-amber-200",
     headerGradient: "from-[#0B2D5B] to-[#1e3a5f]",
     icon: Store,
-    greeting: "Hey there! I'm Joi, your seller companion! I can help you manage your store, understand your dashboard, and grow your business on Dejoiy! 🛍️🚀",
+    greeting: "Hey! I'm Joi, your seller bestie 🛍️ I'm here to help you run your store, grow your sales, and make the most of Dejoiy. Ask me anything! 💙",
     suggestions: ["How do payouts work?", "Add bulk products via CSV", "Manage my staff roles", "Improve my product listings"],
   },
   admin: {
@@ -67,7 +67,7 @@ const ROLE_CONFIG: Record<JoiRole, {
     badgeColor: "bg-purple-400/20 text-purple-200",
     headerGradient: "from-[#1e0b4a] to-[#0B2D5B]",
     icon: Shield,
-    greeting: "Hello Admin! I'm Joi with admin powers! I can guide you through platform management, seller approvals, and analytics. What would you like to handle? 🛡️",
+    greeting: "Hello! I'm Joi, your platform admin companion 🛡️ I can help you manage sellers, track platform performance, and handle anything you need. Let's go! 💙",
     suggestions: ["Show platform stats", "List pending sellers", "Review disputed orders", "View messages inbox"],
   },
   superadmin: {
@@ -76,7 +76,7 @@ const ROLE_CONFIG: Record<JoiRole, {
     badgeColor: "bg-[#F5B700]/20 text-[#F5B700]",
     headerGradient: "from-[#071a36] via-[#0B2D5B] to-[#0d3577]",
     icon: Zap,
-    greeting: "Welcome back! I'm Joi with full Super Admin powers! I can add products, approve sellers, update settings, navigate the portal — just tell me what to do and I'll execute it instantly! ⚡💙",
+    greeting: "Welcome back! I'm Joi with full Super Admin powers ⚡ I can add products, approve sellers, update settings, navigate the portal — just tell me what to do and I'll make it happen instantly! 💙",
     suggestions: ["Show platform stats", "List all sellers", "Add a new product", "Update commission rate"],
   },
 };

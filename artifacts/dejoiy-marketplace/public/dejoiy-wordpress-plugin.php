@@ -130,7 +130,7 @@ function dejoiy_render_joi_widget() {
                 <button class="joi-close" onclick="dejoiyJoiToggle()">×</button>
             </div>
             <div class="joi-messages" id="dejoiy-joi-messages">
-                <div class="joi-msg joi">Hi! I'm Joi — your Dejoiy assistant. How can I help you today? 💙✨</div>
+                <div class="joi-msg joi">Hi there! I'm Joi 💙 I'm here to help you find amazing products and make your Dejoiy experience joyful! What can I do for you? ✨</div>
             </div>
             <div class="joi-input-row">
                 <input class="joi-input" id="dejoiy-joi-input" type="text" placeholder="Ask Joi anything..." onkeydown="if(event.key==='Enter') dejoiyJoiSend()" />
