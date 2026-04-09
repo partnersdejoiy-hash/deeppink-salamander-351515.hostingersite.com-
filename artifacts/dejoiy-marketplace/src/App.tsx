@@ -14,6 +14,7 @@ import BecomeSeller from "@/pages/become-seller";
 import SellerDashboard from "@/pages/seller-dashboard";
 import ProductsDashboard from "@/pages/seller-dashboard/products";
 import StaffDashboard from "@/pages/seller-dashboard/staff";
+import OrdersDashboard from "@/pages/seller-dashboard/orders";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient();
@@ -31,6 +32,7 @@ function Router() {
       <Route path="/become-seller" component={BecomeSeller} />
       <Route path="/seller-dashboard" component={SellerDashboard} />
       <Route path="/seller-dashboard/products" component={ProductsDashboard} />
+      <Route path="/seller-dashboard/orders" component={OrdersDashboard} />
       <Route path="/seller-dashboard/staff" component={StaffDashboard} />
       <Route component={NotFound} />
     </Switch>
