@@ -40,11 +40,13 @@ function dejoiy_theme_setup() {
     add_theme_support( 'custom-background', [ 'default-color' => 'ffffff' ] );
     add_theme_support( 'custom-header',     [ 'default-image' => '' ] );
 
-    // WooCommerce
-    add_theme_support( 'woocommerce' );
-    add_theme_support( 'wc-product-gallery-zoom' );
-    add_theme_support( 'wc-product-gallery-lightbox' );
-    add_theme_support( 'wc-product-gallery-slider' );
+    // WooCommerce (only if installed)
+    if ( class_exists( 'WooCommerce' ) ) {
+        add_theme_support( 'woocommerce' );
+        add_theme_support( 'wc-product-gallery-zoom' );
+        add_theme_support( 'wc-product-gallery-lightbox' );
+        add_theme_support( 'wc-product-gallery-slider' );
+    }
 
     // ── Elementor ──────────────────────────────────────
     add_theme_support( 'elementor' );
@@ -196,22 +198,27 @@ function dejoiy_register_sidebars() {
 /* ─────────────────────────────────────────────
    5.  WOOCOMMERCE CUSTOMIZATIONS
    ───────────────────────────────────────────── */
+add_action( 'after_setup_theme', 'dejoiy_woocommerce_hooks', 20 );
+function dejoiy_woocommerce_hooks() {
+    if ( ! class_exists( 'WooCommerce' ) ) return;
 
-// Remove default WooCommerce styles (let Elementor/theme handle it)
-add_filter( 'woocommerce_enqueue_styles', '__return_empty_array' );
+    // Remove default WooCommerce styles (Elementor / theme handles it)
+    add_filter( 'woocommerce_enqueue_styles', '__return_empty_array' );
 
-// Products per page
-add_filter( 'loop_shop_per_page', function() { return 24; } );
+    // Products per page
+    add_filter( 'loop_shop_per_page', function() { return 24; } );
 
-// Product columns
-add_filter( 'loop_shop_columns', function() { return 4; } );
+    // Product columns
+    add_filter( 'loop_shop_columns', function() { return 4; } );
 
-// Dejoiy commission display on product page
-add_action( 'woocommerce_single_product_summary', 'dejoiy_show_commission_notice', 35 );
+    // Commission note on product page
+    add_action( 'woocommerce_single_product_summary', 'dejoiy_show_commission_notice', 35 );
+}
+
 function dejoiy_show_commission_notice() {
     $commission = get_option( 'dejoiy_commission', 10 );
     echo '<p class="dejoiy-commission-note" style="font-size:12px;color:#64748b;margin-top:8px;">
-        ✅ Sold through Dejoiy Marketplace · ' . esc_html($commission) . '% platform commission
+        ✅ Sold through Dejoiy Marketplace · ' . esc_html( $commission ) . '% platform commission
     </p>';
 }
 
