@@ -2,6 +2,8 @@ import { Switch, Route, Router as WouterRouter } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { AppSettingsProvider } from "@/context/AppSettings";
+import { SettingsPanel } from "@/components/shared/SettingsPanel";
 
 import Home from "@/pages/home";
 import Marketplace from "@/pages/marketplace";
@@ -21,6 +23,7 @@ import ResourcesPage from "@/pages/resources";
 import MessagesPage from "@/pages/messages";
 import CustomerLogin from "@/pages/login";
 import SellerLogin from "@/pages/seller-login";
+import AdminPortal from "@/pages/admin";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient();
@@ -46,6 +49,7 @@ function Router() {
       <Route path="/messages" component={MessagesPage} />
       <Route path="/login" component={CustomerLogin} />
       <Route path="/seller-login" component={SellerLogin} />
+      <Route path="/admin" component={AdminPortal} />
       <Route component={NotFound} />
     </Switch>
   );
@@ -53,14 +57,17 @@ function Router() {
 
 function App() {
   return (
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-          <Router />
-        </WouterRouter>
-        <Toaster />
-      </TooltipProvider>
-    </QueryClientProvider>
+    <AppSettingsProvider>
+      <QueryClientProvider client={queryClient}>
+        <TooltipProvider>
+          <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+            <Router />
+            <SettingsPanel />
+          </WouterRouter>
+          <Toaster />
+        </TooltipProvider>
+      </QueryClientProvider>
+    </AppSettingsProvider>
   );
 }
 

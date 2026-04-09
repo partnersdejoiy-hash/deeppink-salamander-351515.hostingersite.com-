@@ -28,9 +28,6 @@ export function Navbar() {
     { href: "/library", label: "Library" },
     { href: "/express", label: "Express" },
     { href: "/services", label: "Services" },
-    { href: "/training", label: "Training" },
-    { href: "/resources", label: "Resources" },
-    { href: "/messages", label: "Messages" },
     { href: "/become-seller", label: "Become a Seller" },
     { href: "/help", label: "Help Center" },
   ];
