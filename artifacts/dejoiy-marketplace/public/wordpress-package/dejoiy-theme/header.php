@@ -21,12 +21,32 @@
         <!-- Primary Navigation -->
         <nav class="dejoiy-nav" role="navigation" aria-label="<?php esc_attr_e( 'Primary Navigation', 'dejoiy' ); ?>">
             <?php
-            wp_nav_menu( [
-                'theme_location' => 'primary',
-                'menu_class'     => 'dejoiy-menu',
-                'container'      => false,
-                'fallback_cb'    => false,
-            ] );
+            if ( has_nav_menu( 'primary' ) ) {
+                wp_nav_menu( [
+                    'theme_location' => 'primary',
+                    'menu_class'     => 'dejoiy-menu',
+                    'container'      => false,
+                    'fallback_cb'    => false,
+                ] );
+            } else {
+                // Fallback nav — shown until a menu is assigned in Appearance → Menus
+                $shop_url = class_exists( 'WooCommerce' ) && function_exists( 'wc_get_page_permalink' )
+                    ? wc_get_page_permalink( 'shop' )
+                    : home_url( '/shop' );
+                $nav_items = [
+                    'Marketplace'    => $shop_url,
+                    'Library'        => home_url( '/library' ),
+                    'Express'        => home_url( '/dejoiy-express' ),
+                    'Services'       => home_url( '/services' ),
+                    'Become a Seller'=> home_url( '/become-a-seller' ),
+                    'Help Center'    => home_url( '/help' ),
+                ];
+                echo '<ul class="dj-fallback-nav">';
+                foreach ( $nav_items as $label => $url ) {
+                    echo '<li><a href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a></li>';
+                }
+                echo '</ul>';
+            }
             ?>
         </nav>
 
