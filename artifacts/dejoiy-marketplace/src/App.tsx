@@ -16,6 +16,9 @@ import ProductsDashboard from "@/pages/seller-dashboard/products";
 import StaffDashboard from "@/pages/seller-dashboard/staff";
 import OrdersDashboard from "@/pages/seller-dashboard/orders";
 import SettingsDashboard from "@/pages/seller-dashboard/settings";
+import TrainingCenter from "@/pages/training";
+import ResourcesPage from "@/pages/resources";
+import MessagesPage from "@/pages/messages";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient();
@@ -36,6 +39,9 @@ function Router() {
       <Route path="/seller-dashboard/orders" component={OrdersDashboard} />
       <Route path="/seller-dashboard/staff" component={StaffDashboard} />
       <Route path="/seller-dashboard/settings" component={SettingsDashboard} />
+      <Route path="/training" component={TrainingCenter} />
+      <Route path="/resources" component={ResourcesPage} />
+      <Route path="/messages" component={MessagesPage} />
       <Route component={NotFound} />
     </Switch>
   );

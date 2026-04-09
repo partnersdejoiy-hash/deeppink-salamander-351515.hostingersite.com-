@@ -29,7 +29,7 @@ export function Footer() {
               </a>
             </div>
           </div>
-          
+
           <div>
             <h3 className="text-white font-semibold mb-6 uppercase tracking-wider text-sm">Ecosystem</h3>
             <ul className="space-y-4">
@@ -37,38 +37,40 @@ export function Footer() {
               <li><Link href="/express" className="hover:text-accent transition-colors">Express Delivery</Link></li>
               <li><Link href="/services" className="hover:text-accent transition-colors">Services</Link></li>
               <li><Link href="/library" className="hover:text-accent transition-colors">Digital Library</Link></li>
+              <li><Link href="/training" className="hover:text-accent transition-colors">Training Center</Link></li>
+              <li><Link href="/resources" className="hover:text-accent transition-colors">Resources</Link></li>
             </ul>
           </div>
-          
+
           <div>
             <h3 className="text-white font-semibold mb-6 uppercase tracking-wider text-sm">For Sellers</h3>
             <ul className="space-y-4">
               <li><Link href="/become-seller" className="hover:text-accent transition-colors">Become a Seller</Link></li>
               <li><Link href="/seller-dashboard" className="hover:text-accent transition-colors">Seller Dashboard</Link></li>
+              <li><Link href="/messages" className="hover:text-accent transition-colors">Messages</Link></li>
               <li><Link href="/help" className="hover:text-accent transition-colors">Seller Policies</Link></li>
-              <li><Link href="/help" className="hover:text-accent transition-colors">Fulfillment</Link></li>
             </ul>
           </div>
-          
+
           <div>
             <h3 className="text-white font-semibold mb-6 uppercase tracking-wider text-sm">Contact</h3>
             <ul className="space-y-4">
               <li className="flex gap-3">
-                <MapPin className="w-5 h-5 text-accent shrink-0" />
-                <span className="text-sm">123 Joy Avenue, Tech Park, Bengaluru 560001</span>
+                <MapPin className="w-5 h-5 text-accent shrink-0 mt-0.5" />
+                <span className="text-sm">New Delhi, Delhi 110001, India</span>
               </li>
               <li className="flex gap-3">
                 <Phone className="w-5 h-5 text-accent shrink-0" />
-                <span className="text-sm">+91 1800 123 4567</span>
+                <span className="text-sm">011 4659 4424</span>
               </li>
               <li className="flex gap-3">
                 <Mail className="w-5 h-5 text-accent shrink-0" />
-                <span className="text-sm">support@dejoiy.com</span>
+                <span className="text-sm">support-care@dejoiy.com</span>
               </li>
             </ul>
           </div>
         </div>
-        
+
         <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-sm text-slate-500">
             &copy; {new Date().getFullYear()} Dejoiy Marketplace. All rights reserved.
