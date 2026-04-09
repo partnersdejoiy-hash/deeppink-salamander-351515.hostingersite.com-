@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import dejoiyLogo from "@assets/537123ce-3c77-4a15-9f68-2d146f759971_1775756561579.png";
 import { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from "recharts";
+import { JoiChatWidget } from "@/components/shared/JoiChatWidget";
 
 const SIDEBAR = [
   { label: "Overview", icon: LayoutDashboard, id: "overview" },
@@ -367,6 +368,7 @@ export default function AdminPortal() {
           )}
         </div>
       </main>
+      <JoiChatWidget userRole="superadmin" />
     </div>
   );
 }
