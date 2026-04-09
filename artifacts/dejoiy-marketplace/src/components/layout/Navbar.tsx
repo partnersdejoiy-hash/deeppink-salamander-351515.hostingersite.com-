@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { Link, useLocation } from "wouter";
-import { Search, ShoppingCart, Menu, Store, User, ChevronDown, X } from "lucide-react";
+import { Search, ShoppingCart, Menu, Store, User, ChevronDown, X, Package } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
@@ -146,6 +146,17 @@ export function Navbar() {
                         <div>
                           <p className="text-sm font-semibold group-hover:text-primary transition-colors">My Account</p>
                           <p className="text-xs text-muted-foreground">Orders, wishlist & profile</p>
+                        </div>
+                      </div>
+                    </Link>
+                    <Link href="/track-order" onClick={() => setAccountOpen(false)}>
+                      <div className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-muted/50 cursor-pointer group transition-colors">
+                        <div className="w-8 h-8 rounded-full bg-orange-50 flex items-center justify-center">
+                          <Package className="w-4 h-4 text-orange-500" />
+                        </div>
+                        <div>
+                          <p className="text-sm font-semibold group-hover:text-primary transition-colors">Track My Order</p>
+                          <p className="text-xs text-muted-foreground">Live order status & tracking</p>
                         </div>
                       </div>
                     </Link>

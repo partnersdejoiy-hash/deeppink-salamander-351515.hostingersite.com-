@@ -24,6 +24,7 @@ import MessagesPage from "@/pages/messages";
 import CustomerLogin from "@/pages/login";
 import SellerLogin from "@/pages/seller-login";
 import AdminPortal from "@/pages/admin";
+import TrackOrder from "@/pages/track-order";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient();
@@ -47,6 +48,7 @@ function Router() {
       <Route path="/training" component={TrainingCenter} />
       <Route path="/resources" component={ResourcesPage} />
       <Route path="/messages" component={MessagesPage} />
+      <Route path="/track-order" component={TrackOrder} />
       <Route path="/login" component={CustomerLogin} />
       <Route path="/seller-login" component={SellerLogin} />
       <Route path="/admin" component={AdminPortal} />
