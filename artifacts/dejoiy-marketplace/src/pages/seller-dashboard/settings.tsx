@@ -305,7 +305,7 @@ export default function SettingsDashboard() {
                           ))}
                         </div>
                         <p className="text-xs text-muted-foreground">
-                          Commission rate: <span className="font-semibold text-primary">5%</span> per sale
+                          Commission rate: <span className="font-semibold text-primary">10%</span> per sale
                         </p>
                       </div>
 

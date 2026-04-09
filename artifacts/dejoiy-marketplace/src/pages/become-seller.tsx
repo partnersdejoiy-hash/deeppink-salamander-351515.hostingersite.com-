@@ -73,7 +73,7 @@ export default function BecomeSeller() {
                   <Percent className="w-6 h-6 text-accent" />
                 </div>
                 <div>
-                  <h3 className="font-bold mb-1">5% Commission</h3>
+                  <h3 className="font-bold mb-1">10% Commission</h3>
                   <p className="text-sm text-muted-foreground">Keep more of what you earn with our low flat fee.</p>
                 </div>
               </div>
