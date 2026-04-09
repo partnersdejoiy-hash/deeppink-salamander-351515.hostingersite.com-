@@ -1,0 +1,167 @@
+====================================================
+  DEJOIY MARKETPLACE — WORDPRESS INSTALLATION GUIDE
+  Version 1.0.0 | support-care@dejoiy.com
+====================================================
+
+WHAT'S IN THIS PACKAGE
+-----------------------
+1. dejoiy-theme/         → WordPress theme (Elementor + Divi + Beaver Builder compatible)
+2. dejoiy-plugin/        → WordPress plugin (WooCommerce + WCFM + Joi AI integration)
+3. INSTALLATION-GUIDE.txt → This file
+
+REQUIREMENTS
+------------
+- WordPress 6.0+
+- PHP 8.0+
+- WooCommerce 7.0+
+- WCFM Marketplace (for multi-vendor features)
+- Elementor / Divi / Beaver Builder (for visual editing) — OPTIONAL but recommended
+- SSL certificate (https) on your domain
+- Your Dejoiy API server running (or deployed on Replit/VPS)
+
+════════════════════════════════════════════════════
+STEP 1 — INSTALL REQUIRED PLUGINS
+════════════════════════════════════════════════════
+Install these from WordPress → Plugins → Add New:
+
+  ✅ WooCommerce               (for products, orders, payments)
+  ✅ WCFM Marketplace          (for multi-seller support)
+  ✅ WCFM – Frontend Manager   (seller dashboard inside WordPress)
+  ✅ Elementor (free)          (drag-and-drop page builder) — RECOMMENDED
+  ✅ Elementor Pro             (for full theme builder features) — OPTIONAL
+
+════════════════════════════════════════════════════
+STEP 2 — INSTALL THE DEJOIY THEME
+════════════════════════════════════════════════════
+Option A — Upload ZIP:
+  1. Zip the "dejoiy-theme" folder → dejoiy-theme.zip
+  2. Go to Appearance → Themes → Add New → Upload Theme
+  3. Upload dejoiy-theme.zip → Install → Activate
+
+Option B — FTP/cPanel:
+  1. Upload the "dejoiy-theme" folder to /wp-content/themes/
+  2. Go to Appearance → Themes → Activate "Dejoiy Marketplace"
+
+════════════════════════════════════════════════════
+STEP 3 — INSTALL THE DEJOIY PLUGIN
+════════════════════════════════════════════════════
+  1. Go to Plugins → Add New → Upload Plugin
+  2. Upload "dejoiy-plugin/dejoiy-marketplace.php"
+     (or zip the dejoiy-plugin folder first)
+  3. Install Now → Activate Plugin
+
+════════════════════════════════════════════════════
+STEP 4 — CONFIGURE DEJOIY SETTINGS
+════════════════════════════════════════════════════
+Go to: WordPress Admin → Dejoiy (in left sidebar)
+
+  • Dejoiy API URL  → Your deployed API server URL
+                      e.g. https://your-app.replit.app
+  • OpenAI API Key → Your OpenAI key for Joi AI
+  • Commission Rate → Default: 10%
+  • Enable Joi Widget → ✅ Check to show Joi on all pages
+
+════════════════════════════════════════════════════
+STEP 5 — CONFIGURE BRAND COLORS (Elementor-editable)
+════════════════════════════════════════════════════
+Go to: Appearance → Customize → Dejoiy Marketplace → Brand Colors
+
+  • Primary Color   → #0B2D5B (Royal Blue — default)
+  • Accent Color    → #F5B700 (Gold)
+  • Secondary Color → #00CFFF (Cyan)
+
+These inject as CSS variables: --dejoiy-primary, --dejoiy-accent, --dejoiy-secondary
+AND also as Elementor Global Colors: --e-global-color-primary etc.
+So changing them here updates Elementor widgets automatically! ✅
+
+════════════════════════════════════════════════════
+STEP 6 — SET UP MENUS
+════════════════════════════════════════════════════
+Go to: Appearance → Menus
+
+Create and assign menus to these locations:
+  • Primary Navigation  (main navbar)
+  • Footer Navigation   (footer links)
+
+Suggested Primary Menu items:
+  Marketplace | Library | Express | Services | Become a Seller | Help Center
+
+════════════════════════════════════════════════════
+STEP 7 — ELEMENTOR PAGE BUILDING
+════════════════════════════════════════════════════
+The Dejoiy theme is a blank-canvas theme — Elementor has FULL CONTROL.
+
+  1. Edit any page → Edit with Elementor
+  2. In Elementor Settings → choose Page Layout: "Elementor Full Width"
+     to remove header/footer and build your own
+     OR keep "Default" to use Dejoiy's built-in header/footer.
+
+  3. For the Home Page: Go to Elementor → Templates → import a
+     pre-built Dejoiy home template (if provided), or build your own.
+
+  4. For WooCommerce Shop page: Elementor Pro can control product
+     archives and single product pages via Theme Builder.
+
+════════════════════════════════════════════════════
+STEP 8 — WOOCOMMERCE SETUP
+════════════════════════════════════════════════════
+  1. WooCommerce → Settings → General → set your currency to INR
+  2. WooCommerce → Settings → Shipping → add shipping zones for India
+  3. WooCommerce → Settings → Payments → enable Razorpay / PayU / Stripe
+  4. WCFM → Settings → Commission → set to 10% (or your Dejoiy rate)
+     (The plugin auto-syncs this from your Dejoiy settings)
+
+════════════════════════════════════════════════════
+STEP 9 — JOI AI WIDGET
+════════════════════════════════════════════════════
+Joi appears automatically on every page once the plugin is activated
+and the Dejoiy API URL is set.
+
+Role auto-detection:
+  • WordPress Admin    → Super Admin Joi (gold, can execute actions)
+  • WCFM Vendor/Seller → Seller Joi (seller tools + customer help)
+  • Shop Manager       → Admin Joi (platform management)
+  • Everyone else      → Customer Joi (shopping help)
+
+════════════════════════════════════════════════════
+AVAILABLE SHORTCODES
+════════════════════════════════════════════════════
+Use anywhere in pages/posts/Elementor HTML widget:
+
+  [dejoiy_products]
+    → Shows WooCommerce products in Dejoiy card style
+    Attributes:
+      count="8"          — number of products
+      category="phones"  — filter by WooCommerce category slug
+      orderby="date"     — date, price, title, popularity
+      order="DESC"       — DESC or ASC
+
+  [dejoiy_seller_dashboard height="800px"]
+    → Embeds the Dejoiy seller dashboard iframe
+
+  Example:
+    [dejoiy_products count="12" category="electronics" orderby="popularity"]
+
+════════════════════════════════════════════════════
+WORDPRESS REST API ENDPOINTS (auto-registered)
+════════════════════════════════════════════════════
+Your WordPress site now exposes these endpoints:
+
+  GET  /wp-json/dejoiy/v1/products   → All WooCommerce products
+  GET  /wp-json/dejoiy/v1/sellers    → All WCFM vendors/sellers
+  GET  /wp-json/dejoiy/v1/orders     → All orders (admin only)
+  POST /wp-json/dejoiy/v1/sync-product → Push a product into WooCommerce
+
+These allow your Dejoiy React frontend to pull live data from WordPress!
+
+════════════════════════════════════════════════════
+SUPPORT & CONTACT
+════════════════════════════════════════════════════
+  Email : support-care@dejoiy.com
+  Phone : 011 4659 4424
+  Web   : https://dejoiy.com
+  Address: New Delhi, India
+
+====================================================
+  Powered by Joy — You + Joy = Dejoiy 💙
+====================================================

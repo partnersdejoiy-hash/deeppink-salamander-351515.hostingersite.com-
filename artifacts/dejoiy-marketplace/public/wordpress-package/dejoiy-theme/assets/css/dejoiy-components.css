@@ -1,0 +1,201 @@
+/* ─── Dejoiy Components CSS ─────────────────────────────
+   Works with Elementor, Divi, Beaver Builder, WPBakery.
+   All brand colors use CSS variables — change once in
+   Appearance → Customize → Dejoiy → Brand Colors.
+   ──────────────────────────────────────────────────── */
+
+/* ── Layout ──────────────────────────────────────────── */
+.dejoiy-container { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
+
+/* ── Header ──────────────────────────────────────────── */
+.dejoiy-header {
+    position: sticky; top: 0; z-index: 9999;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(226,232,240,0.5);
+    box-shadow: 0 1px 20px rgba(0,0,0,0.06);
+}
+.dejoiy-header-inner {
+    max-width: 1280px; margin: 0 auto; padding: 0 20px;
+    height: 64px; display: flex; align-items: center; gap: 24px;
+}
+.dejoiy-logo a,
+.dejoiy-text-logo {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 800; font-size: 22px;
+    color: var(--dejoiy-primary);
+    letter-spacing: -0.02em;
+    text-decoration: none;
+}
+.dejoiy-logo img { height: 44px; width: auto; }
+.dejoiy-nav { flex: 1; }
+.dejoiy-menu {
+    list-style: none; display: flex; gap: 4px; margin: 0; padding: 0;
+}
+.dejoiy-menu li a {
+    padding: 6px 12px; border-radius: 8px; font-size: 14px; font-weight: 500;
+    color: var(--dejoiy-muted); transition: all .2s; white-space: nowrap;
+}
+.dejoiy-menu li a:hover,
+.dejoiy-menu li.current-menu-item > a {
+    color: var(--dejoiy-primary); background: rgba(11,45,91,0.06);
+}
+.dejoiy-header-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.dejoiy-cart-btn, .dejoiy-account-btn {
+    position: relative; display: flex; align-items: center; justify-content: center;
+    width: 40px; height: 40px; border-radius: 10px;
+    color: var(--dejoiy-muted); transition: all .2s;
+}
+.dejoiy-cart-btn:hover, .dejoiy-account-btn:hover {
+    color: var(--dejoiy-primary); background: rgba(11,45,91,0.06);
+}
+.dejoiy-cart-count {
+    position: absolute; top: 4px; right: 4px;
+    width: 16px; height: 16px; border-radius: 50%;
+    background: var(--dejoiy-accent); color: var(--dejoiy-primary);
+    font-size: 10px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+}
+.dejoiy-mobile-toggle {
+    display: none; flex-direction: column; gap: 5px;
+    background: none; border: none; cursor: pointer; padding: 4px;
+}
+.dejoiy-mobile-toggle span {
+    display: block; width: 22px; height: 2px;
+    background: var(--dejoiy-primary); border-radius: 2px; transition: all .3s;
+}
+
+/* ── Footer ──────────────────────────────────────────── */
+.dejoiy-footer {
+    background: #0B2D5B; color: #e2e8f0; margin-top: 80px;
+}
+.dejoiy-footer-inner { max-width: 1280px; margin: 0 auto; padding: 56px 20px 24px; }
+.dejoiy-footer-widgets {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px; margin-bottom: 48px;
+}
+.dejoiy-footer-col h3 {
+    font-family: 'Poppins', sans-serif; font-weight: 600;
+    font-size: 13px; text-transform: uppercase; letter-spacing: .08em;
+    color: #F5B700; margin-bottom: 16px;
+}
+.dejoiy-footer-col ul { list-style: none; padding: 0; margin: 0; }
+.dejoiy-footer-col ul li { margin-bottom: 10px; }
+.dejoiy-footer-col ul li a { color: #94a3b8; font-size: 13px; transition: color .2s; }
+.dejoiy-footer-col ul li a:hover { color: #F5B700; }
+.dejoiy-contact-list li { font-size: 13px; color: #94a3b8; }
+.dejoiy-footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 20px; display: flex; justify-content: space-between;
+    align-items: center; flex-wrap: wrap; gap: 12px; font-size: 12px; color: #64748b;
+}
+.dejoiy-footer-menu { list-style: none; display: flex; gap: 16px; margin: 0; padding: 0; }
+.dejoiy-footer-menu li a { color: #64748b; font-size: 12px; transition: color .2s; }
+.dejoiy-footer-menu li a:hover { color: #F5B700; }
+
+/* ── Buttons ─────────────────────────────────────────── */
+.dejoiy-btn, .woocommerce .button, .woocommerce button.button,
+.woocommerce a.button, .woocommerce input.button {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 22px; border-radius: 30px; font-size: 14px; font-weight: 600;
+    cursor: pointer; border: none; transition: all .2s;
+    background: var(--dejoiy-primary); color: #fff;
+}
+.dejoiy-btn:hover, .woocommerce .button:hover {
+    background: #0d3577; transform: translateY(-1px); color: #fff;
+    box-shadow: 0 6px 20px rgba(11,45,91,0.25);
+}
+.dejoiy-btn-accent { background: var(--dejoiy-accent) !important; color: var(--dejoiy-primary) !important; }
+.dejoiy-btn-outline {
+    background: transparent; color: var(--dejoiy-primary);
+    border: 2px solid var(--dejoiy-primary);
+}
+
+/* ── Product Cards (WooCommerce) ─────────────────────── */
+.woocommerce ul.products li.product,
+.dejoiy-card {
+    background: #fff; border: 1px solid var(--dejoiy-border);
+    border-radius: var(--dejoiy-radius); overflow: hidden;
+    transition: transform .2s, box-shadow .2s; text-decoration: none; color: inherit;
+}
+.woocommerce ul.products li.product:hover,
+.dejoiy-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(11,45,91,0.1);
+}
+.woocommerce ul.products li.product img { width: 100%; height: 220px; object-fit: cover; }
+.woocommerce ul.products li.product .woocommerce-loop-product__title {
+    font-size: 14px; font-weight: 600; color: var(--dejoiy-text); padding: 12px 14px 4px;
+}
+.woocommerce ul.products li.product .price { padding: 0 14px 14px; font-weight: 700; color: var(--dejoiy-primary); }
+.woocommerce ul.products li.product .button { margin: 0 14px 14px; }
+
+/* ── WooCommerce Product Page ────────────────────────── */
+.woocommerce div.product .woocommerce-Price-amount { color: var(--dejoiy-primary); font-size: 28px; font-weight: 700; }
+.woocommerce div.product .summary { padding: 20px 0; }
+
+/* ── Grid & Cards (Elementor override friendly) ──────── */
+.dejoiy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+}
+.dejoiy-card-body { padding: 16px; }
+.dejoiy-card h2 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+
+/* ── Hero Section (overridable by Elementor) ─────────── */
+.dejoiy-hero {
+    background: linear-gradient(135deg, #0B2D5B 0%, #0d3577 60%, #0F172A 100%);
+    min-height: 80vh; display: flex; align-items: center;
+    position: relative; overflow: hidden; padding: 80px 0;
+}
+.dejoiy-hero-content { position: relative; z-index: 1; max-width: 600px; }
+.dejoiy-hero h1 {
+    font-family: 'Poppins', sans-serif; font-weight: 800;
+    font-size: clamp(36px, 6vw, 64px); color: #fff; line-height: 1.1; margin-bottom: 16px;
+}
+.dejoiy-hero .dejoiy-tagline { color: var(--dejoiy-accent); }
+.dejoiy-hero p { font-size: 18px; color: #94a3b8; margin-bottom: 32px; }
+
+/* ── Responsive ──────────────────────────────────────── */
+@media (max-width: 768px) {
+    .dejoiy-nav { display: none; }
+    .dejoiy-mobile-toggle { display: flex; }
+    .dejoiy-header.mobile-open .dejoiy-nav {
+        display: block; position: absolute; top: 64px; left: 0; right: 0;
+        background: #fff; border-bottom: 1px solid var(--dejoiy-border);
+        padding: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+    .dejoiy-header.mobile-open .dejoiy-menu { flex-direction: column; gap: 4px; }
+    .dejoiy-footer-widgets { grid-template-columns: 1fr 1fr; }
+    .dejoiy-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+}
+@media (max-width: 480px) {
+    .dejoiy-footer-widgets { grid-template-columns: 1fr; }
+    .dejoiy-footer-bottom { flex-direction: column; text-align: center; }
+}
+
+/* ── Elementor widget overrides ─────────────────────── */
+.elementor-widget-heading .elementor-heading-title { font-family: 'Poppins', sans-serif !important; }
+.elementor-button { border-radius: 30px !important; font-weight: 600 !important; }
+
+/* ── WooCommerce account & cart pages ────────────────── */
+.woocommerce-account .woocommerce,
+.woocommerce-cart .woocommerce,
+.woocommerce-checkout .woocommerce {
+    max-width: 900px; margin: 40px auto; padding: 0 20px;
+}
+.woocommerce-form { border: 1px solid var(--dejoiy-border); padding: 30px; border-radius: var(--dejoiy-radius); }
+.woocommerce-Input, .woocommerce-input-wrapper input, .woocommerce-Input--text {
+    border: 1px solid var(--dejoiy-border); border-radius: 8px; padding: 10px 14px;
+    width: 100%; font-size: 14px;
+}
+.woocommerce-notices-wrapper .woocommerce-message {
+    background: #f0f9ff; border-left: 4px solid var(--dejoiy-primary);
+    padding: 12px 16px; border-radius: 8px; font-size: 14px;
+}
+
+/* ── Joi Widget positioning on WordPress ─────────────── */
+#dejoiy-joi-widget { z-index: 999999 !important; }

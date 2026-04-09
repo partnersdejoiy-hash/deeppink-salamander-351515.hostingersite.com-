@@ -1,0 +1,44 @@
+/*
+Theme Name:        Dejoiy Marketplace
+Theme URI:         https://dejoiy.com
+Author:            Dejoiy Team
+Author URI:        https://dejoiy.com
+Description:       India's Premium Marketplace Theme — Powered by Joy. Full Elementor, Divi, Beaver Builder, and WPBakery compatibility. Built for WooCommerce + WCFM + Dejoiy platform. Features Joi AI assistant, role-based access, and premium marketplace design.
+Version:           1.0.0
+Requires at least: 6.0
+Tested up to:      6.7
+Requires PHP:      8.0
+License:           GPL-2.0-or-later
+License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain:       dejoiy
+Tags:              e-commerce, marketplace, elementor, woocommerce, wcfm, blog, right-sidebar, custom-colors, custom-logo, custom-menu, featured-images, threaded-comments, translation-ready, full-site-editing
+WC requires at least: 7.0
+*/
+
+/* ── Dejoiy Brand Tokens ──────────────────────────────── */
+:root {
+  --dejoiy-primary:     #0B2D5B;
+  --dejoiy-secondary:   #00CFFF;
+  --dejoiy-accent:      #F5B700;
+  --dejoiy-dark:        #0F172A;
+  --dejoiy-light:       #F8FAFC;
+  --dejoiy-text:        #0F172A;
+  --dejoiy-muted:       #64748B;
+  --dejoiy-border:      #E2E8F0;
+  --dejoiy-radius:      12px;
+  --dejoiy-font-sans:   'Inter', system-ui, -apple-system, sans-serif;
+  --dejoiy-font-head:   'Poppins', 'Inter', sans-serif;
+}
+
+/* ── Base Reset ───────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+body {
+  font-family: var(--dejoiy-font-sans);
+  color: var(--dejoiy-text);
+  background: #fff;
+  line-height: 1.6;
+}
+a { color: var(--dejoiy-primary); text-decoration: none; transition: color .2s; }
+a:hover { color: var(--dejoiy-secondary); }
+img { max-width: 100%; height: auto; display: block; }

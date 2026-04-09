@@ -1,0 +1,172 @@
+You are a character designer and UI illustrator working on the DEJOIY marketplace.
+
+Your task is to design a unique AI mascot called:
+
+JOI
+
+Joi represents the meaning of the brand:
+
+"You + Joy = Dejoiy"
+
+Joi is the friendly AI assistant that helps users shop, discover products, and navigate the marketplace.
+
+---
+
+MASCOT STYLE
+
+Create a cute, modern, friendly 3D mascot.
+
+The mascot should look soft, joyful, and welcoming.
+
+Design inspiration:
+
+Modern tech mascots used by companies like Discord, Duolingo, and Slack.
+
+But Joi must have a unique identity for Dejoiy.
+
+---
+
+CHARACTER SHAPE
+
+Joi's body should be a rounded character.
+
+Shape:
+
+A soft circular or bubble-like body.
+
+Inside the body there should be a stylized letter "D" representing Dejoiy.
+
+The body should look glossy and slightly transparent like a glowing orb.
+
+---
+
+COLORS
+
+Use Dejoiy brand colors.
+
+Primary gradient:
+
+Light blue → deep blue
+
+Suggested colors:
+
+#00CFFF
+#4FD1FF
+#0B2D5B
+
+Add subtle glow effects.
+
+---
+
+FACE DESIGN
+
+Joi must have a very expressive face.
+
+Features:
+
+Large cute eyes
+Soft eyelashes
+Small smiling mouth
+Pink cheeks for friendliness
+
+Eyes should feel animated and alive.
+
+---
+
+ARMS AND LEGS
+
+Joi should have small rounded arms and legs.
+
+The arms should be expressive.
+
+Examples:
+
+Waving
+Pointing
+Holding items
+
+---
+
+ACCESSORY
+
+Joi can hold a small shopping bag with the Dejoiy logo.
+
+This represents shopping and marketplace activity.
+
+---
+
+EXPRESSION VARIATIONS
+
+Create multiple expressions for Joi.
+
+Happy
+Excited
+Thinking
+Winking
+Celebrating purchase
+
+---
+
+ANIMATIONS
+
+Prepare Joi for animation.
+
+Create animation-ready poses.
+
+Examples:
+
+Floating idle animation
+Blinking eyes
+Waving hand
+Jumping with excitement
+
+---
+
+CURSOR INTERACTION
+
+Joi should slightly react to the user's cursor.
+
+Example behavior:
+
+When cursor moves near Joi, she tilts slightly toward it.
+
+---
+
+AI ASSISTANT ROLE
+
+Joi will appear on the website as a floating AI assistant.
+
+Position:
+
+Bottom-right corner of the website.
+
+When clicked, Joi opens a chat window powered by OpenAI.
+
+Joi helps users:
+
+Find products
+Guide sellers
+Answer marketplace questions
+Navigate the website
+
+---
+
+EXPORT REQUIREMENTS
+
+Provide Joi assets in:
+
+SVG
+PNG
+Lottie animation
+
+Ensure the mascot can be easily animated on websites.
+
+---
+
+FINAL RESULT
+
+Joi should feel like a friendly AI companion guiding users through the Dejoiy marketplace.
+
+The design must feel joyful, modern, and memorable.
+
+Joi should become the recognizable face of the Dejoiy brand.

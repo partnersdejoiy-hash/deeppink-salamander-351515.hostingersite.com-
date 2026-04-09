@@ -1,5 +1,4 @@
 uploads = []
-outputs = []
 
 [[generated]]
 id = "RpogHrI5O7yqmm4Zxtp70"
@@ -36,3 +35,9 @@ id = "wNmN00IiTaR9ZXDyK-Mi7"
 uri = "file://artifacts/dejoiy-marketplace/src/assets/product-6.png"
 type = "image"
 title = "Sunglasses"
+
+[[outputs]]
+id = "HPmG_Ij3ZorRc0k9hVl8f"
+uri = "file://artifacts/dejoiy-marketplace/public/dejoiy-wordpress-package.tar.gz"
+type = "unspecified"
+title = "Dejoiy WordPress Package (Theme + Plugin + Guide)"
