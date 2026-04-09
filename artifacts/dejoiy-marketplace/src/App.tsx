@@ -19,6 +19,8 @@ import SettingsDashboard from "@/pages/seller-dashboard/settings";
 import TrainingCenter from "@/pages/training";
 import ResourcesPage from "@/pages/resources";
 import MessagesPage from "@/pages/messages";
+import CustomerLogin from "@/pages/login";
+import SellerLogin from "@/pages/seller-login";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient();
@@ -42,6 +44,8 @@ function Router() {
       <Route path="/training" component={TrainingCenter} />
       <Route path="/resources" component={ResourcesPage} />
       <Route path="/messages" component={MessagesPage} />
+      <Route path="/login" component={CustomerLogin} />
+      <Route path="/seller-login" component={SellerLogin} />
       <Route component={NotFound} />
     </Switch>
   );
