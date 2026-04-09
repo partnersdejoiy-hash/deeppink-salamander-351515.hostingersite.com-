@@ -1,0 +1,38 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "RpogHrI5O7yqmm4Zxtp70"
+uri = "file://artifacts/dejoiy-marketplace/src/assets/product-1.png"
+type = "image"
+title = "Wireless headphones"
+
+[[generated]]
+id = "qlQQ_SuCkhn73o97H6Ln9"
+uri = "file://artifacts/dejoiy-marketplace/src/assets/product-2.png"
+type = "image"
+title = "Smartwatch"
+
+[[generated]]
+id = "zKsf41JwyHrXKUnX5X3xg"
+uri = "file://artifacts/dejoiy-marketplace/src/assets/product-3.png"
+type = "image"
+title = "Running shoes"
+
+[[generated]]
+id = "cUGxY5NJtK-ei30sXchxL"
+uri = "file://artifacts/dejoiy-marketplace/src/assets/product-4.png"
+type = "image"
+title = "Coffee maker"
+
+[[generated]]
+id = "cYBezGBJeBmu5IG6_RCMb"
+uri = "file://artifacts/dejoiy-marketplace/src/assets/product-5.png"
+type = "image"
+title = "Backpack"
+
+[[generated]]
+id = "wNmN00IiTaR9ZXDyK-Mi7"
+uri = "file://artifacts/dejoiy-marketplace/src/assets/product-6.png"
+type = "image"
+title = "Sunglasses"

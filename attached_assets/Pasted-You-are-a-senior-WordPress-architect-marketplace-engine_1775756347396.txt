@@ -1,0 +1,377 @@
+You are a senior WordPress architect, marketplace engineer, and UI/UX designer.
+
+Your task is to build a brand new premium marketplace theme and helper plugin for WordPress.
+
+This project is called:
+
+DEJOIY Marketplace
+
+The platform mission is:
+
+"You + Joy = Dejoiy"
+
+The marketplace helps sellers, freelancers and businesses sell products and services online.
+
+The system must integrate with the following existing plugins:
+
+WooCommerce
+WCFM Marketplace
+
+Do NOT modify their core code.
+
+Everything must work through:
+
+WordPress hooks
+WordPress filters
+Child theme structure
+Custom plugin extensions
+
+The final result must be installable like a normal WordPress theme and plugin.
+
+---
+
+PROJECT STRUCTURE
+
+Create two components:
+
+1. WordPress theme
+
+dejoiy-marketplace-theme
+
+2. WordPress plugin
+
+dejoiy-ai-assistant
+
+The theme controls the UI.
+
+The plugin controls AI features.
+
+---
+
+THEME DESIGN GOAL
+
+The theme must look like a modern billion-dollar tech marketplace.
+
+It must feel similar in quality to:
+
+Stripe
+Shopify
+Apple
+Amazon
+
+But the design must be unique to Dejoiy.
+
+---
+
+COLOR SYSTEM
+
+Primary
+
+#0B2D5B Deep Royal Blue
+
+Accent
+
+#F5B700 Joy Gold
+
+Secondary
+
+#00CFFF Electric Cyan
+
+Background dark
+
+#0F172A
+
+Background light
+
+#F8FAFC
+
+---
+
+TYPOGRAPHY
+
+Headings
+
+Poppins or Inter
+
+Body
+
+Inter
+
+---
+
+HOMEPAGE STRUCTURE
+
+Create a modern marketplace homepage.
+
+HEADER
+
+Logo
+Search bar
+Categories
+Marketplace
+Library
+Express
+Services
+Become Seller
+Help Center
+Account
+Cart
+
+Sticky header with glass effect.
+
+---
+
+HERO SECTION
+
+Large hero section with animated background.
+
+Headline:
+
+India's Marketplace Powered by Joy
+
+Subtext:
+
+"You + Joy = Dejoiy"
+
+Buttons:
+
+Shop Marketplace
+Sell on Dejoiy
+
+Hero must include Joi mascot.
+
+---
+
+JOI MASCOT
+
+Joi is the AI mascot and assistant.
+
+Joi should appear in the hero section.
+
+Add animations:
+
+Floating animation
+Blinking
+Small waving motion
+
+Joi should slightly follow the user's cursor.
+
+---
+
+SMART PRODUCT SECTIONS
+
+Automatically show WooCommerce products.
+
+Sections:
+
+Trending Today
+Best Sellers
+New Arrivals
+Editor's Picks
+
+Product cards must include:
+
+Hover animation
+Quick add to cart
+Seller rating
+Delivery badge
+
+---
+
+MARKETPLACE MODULES
+
+Create sections explaining the ecosystem.
+
+Marketplace
+Express Delivery
+Dejoiy Library
+Services Marketplace
+
+Each card should expand on hover.
+
+---
+
+DEJOIY EXPRESS
+
+Section for fast delivery products.
+
+Same day delivery
+1 day delivery
+
+---
+
+DEJOIY LIBRARY
+
+Digital reading platform.
+
+Users can:
+
+Buy ebooks
+Read books online
+
+Sellers can sell digital books.
+
+---
+
+SERVICES MARKETPLACE
+
+Allow sellers to sell services.
+
+Examples:
+
+Freelancers
+Consultants
+Manpower
+Digital services
+
+---
+
+SELLER PORTAL
+
+Compatible with WCFM.
+
+Seller portal subdomain:
+
+vendorcentral.dejoiy.com
+
+Seller dashboard must include:
+
+Sales analytics
+Product management
+Orders
+Store customization
+Promotions
+Coupons
+
+---
+
+HELP CENTER
+
+Create help center pages.
+
+Orders
+Returns
+Payments
+Seller help
+Account help
+Delivery help
+
+Include search.
+
+---
+
+AI ASSISTANT
+
+Create an AI assistant plugin called:
+
+dejoiy-ai-assistant
+
+Powered by OpenAI API.
+
+The assistant character is Joi.
+
+Joi should appear as a floating icon bottom-right.
+
+When clicked it opens chat.
+
+Joi can:
+
+Help users find products
+Explain Dejoiy marketplace
+Guide sellers
+Help with orders
+Answer support questions
+
+Joi must learn from conversation logs stored in WordPress database.
+
+---
+
+BLOG SYSTEM
+
+Create blog layout for:
+
+Marketplace news
+Seller success stories
+Product guides
+Technology updates
+
+Allow sellers to publish blog posts in their stores.
+
+---
+
+ANIMATIONS
+
+Use lightweight animations.
+
+Allowed libraries:
+
+GSAP
+Lottie
+CSS animations
+
+Animate:
+
+Hero section
+Product cards
+Scrolling elements
+Joi mascot
+
+---
+
+PERFORMANCE
+
+Optimize website performance.
+
+Lazy loading images
+Compressed images
+Minimal JavaScript
+CDN friendly
+
+---
+
+RESPONSIVE DESIGN
+
+The website must work perfectly on:
+
+Mobile phones
+Tablets
+Laptops
+Desktop screens
+
+---
+
+404 PAGE
+
+Create a custom 404 page.
+
+Add Joi mascot.
+
+Message:
+
+"Oops! Joi couldn't find that page."
+
+Buttons:
+
+Back to home
+Browse marketplace
+Visit help center
+
+---
+
+FINAL RESULT
+
+The marketplace must feel like a futuristic global commerce ecosystem.
+
+The design must be unique and not feel like a copy of Amazon.
+
+The system must be compatible with:
+
+WordPress
+WooCommerce
+WCFM
+
+And must be installable as a standard WordPress theme and plugin.
+
+---
+
+END

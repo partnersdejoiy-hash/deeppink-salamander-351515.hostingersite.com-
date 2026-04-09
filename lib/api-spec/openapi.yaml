@@ -3,20 +3,33 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Dejoiy Marketplace API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: products
+    description: Product management
+  - name: sellers
+    description: Seller management
+  - name: categories
+    description: Product categories
+  - name: orders
+    description: Order management
+  - name: services
+    description: Services marketplace
+  - name: ai
+    description: Joi AI assistant
+  - name: roles
+    description: Role and permission management
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +37,479 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /products:
+    get:
+      operationId: listProducts
+      tags: [products]
+      summary: List products
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: string
+        - name: section
+          in: query
+          schema:
+            type: string
+            enum: [trending, bestsellers, new_arrivals, editors_picks]
+        - name: seller_id
+          in: query
+          schema:
+            type: integer
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            default: 0
+      responses:
+        "200":
+          description: Product list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductList"
+    post:
+      operationId: createProduct
+      tags: [products]
+      summary: Create a product
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateProductBody"
+      responses:
+        "201":
+          description: Created product
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+
+  /products/{id}:
+    get:
+      operationId: getProduct
+      tags: [products]
+      summary: Get product by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Product
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+    put:
+      operationId: updateProduct
+      tags: [products]
+      summary: Update product
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateProductBody"
+      responses:
+        "200":
+          description: Updated product
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+    delete:
+      operationId: deleteProduct
+      tags: [products]
+      summary: Delete product
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /products/stats/summary:
+    get:
+      operationId: getProductStats
+      tags: [products]
+      summary: Get product stats summary
+      responses:
+        "200":
+          description: Product stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductStats"
+
+  /sellers:
+    get:
+      operationId: listSellers
+      tags: [sellers]
+      summary: List sellers
+      parameters:
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            default: 0
+      responses:
+        "200":
+          description: Seller list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SellerList"
+    post:
+      operationId: createSeller
+      tags: [sellers]
+      summary: Register as seller
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateSellerBody"
+      responses:
+        "201":
+          description: Created seller
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Seller"
+
+  /sellers/{id}:
+    get:
+      operationId: getSeller
+      tags: [sellers]
+      summary: Get seller by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Seller
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Seller"
+
+  /sellers/{id}/staff:
+    get:
+      operationId: listSellerStaff
+      tags: [sellers]
+      summary: List seller staff members
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Staff list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StaffList"
+    post:
+      operationId: addSellerStaff
+      tags: [sellers]
+      summary: Add staff member to seller store
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateStaffBody"
+      responses:
+        "201":
+          description: Staff member added
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StaffMember"
+
+  /sellers/{id}/dashboard:
+    get:
+      operationId: getSellerDashboard
+      tags: [sellers]
+      summary: Get seller dashboard summary
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Dashboard data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SellerDashboard"
+
+  /categories:
+    get:
+      operationId: listCategories
+      tags: [categories]
+      summary: List product categories
+      responses:
+        "200":
+          description: Category list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CategoryList"
+
+  /orders:
+    get:
+      operationId: listOrders
+      tags: [orders]
+      summary: List orders
+      parameters:
+        - name: seller_id
+          in: query
+          schema:
+            type: integer
+        - name: buyer_email
+          in: query
+          schema:
+            type: string
+        - name: status
+          in: query
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            default: 0
+      responses:
+        "200":
+          description: Orders list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OrderList"
+    post:
+      operationId: createOrder
+      tags: [orders]
+      summary: Create an order
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateOrderBody"
+      responses:
+        "201":
+          description: Created order
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+
+  /orders/{id}:
+    get:
+      operationId: getOrder
+      tags: [orders]
+      summary: Get order by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Order
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+    patch:
+      operationId: updateOrderStatus
+      tags: [orders]
+      summary: Update order status
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateOrderStatusBody"
+      responses:
+        "200":
+          description: Updated order
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+
+  /services:
+    get:
+      operationId: listServices
+      tags: [services]
+      summary: List marketplace services
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: string
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            default: 0
+      responses:
+        "200":
+          description: Services list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ServiceList"
+    post:
+      operationId: createService
+      tags: [services]
+      summary: List a service
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateServiceBody"
+      responses:
+        "201":
+          description: Created service
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Service"
+
+  /services/{id}:
+    get:
+      operationId: getService
+      tags: [services]
+      summary: Get service by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Service
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Service"
+
+  /ai/chat:
+    post:
+      operationId: joiChat
+      tags: [ai]
+      summary: Chat with Joi AI assistant
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/JoiChatBody"
+      responses:
+        "200":
+          description: Joi response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JoiChatResponse"
+
+  /roles:
+    get:
+      operationId: listRoles
+      tags: [roles]
+      summary: List all roles and their permissions
+      responses:
+        "200":
+          description: Roles list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RoleList"
+
+  /marketplace/stats:
+    get:
+      operationId: getMarketplaceStats
+      tags: [products]
+      summary: Get overall marketplace statistics
+      responses:
+        "200":
+          description: Marketplace stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MarketplaceStats"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +520,612 @@ components:
       required:
         - status
 
+    Product:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        description:
+          type: string
+        price:
+          type: number
+        originalPrice:
+          type: number
+        imageUrl:
+          type: string
+        category:
+          type: string
+        sellerId:
+          type: integer
+        sellerName:
+          type: string
+        sellerRating:
+          type: number
+        deliveryType:
+          type: string
+          enum: [same_day, one_day, standard, digital]
+        inStock:
+          type: boolean
+        rating:
+          type: number
+        reviewCount:
+          type: integer
+        isDigital:
+          type: boolean
+        section:
+          type: string
+        createdAt:
+          type: string
+      required:
+        - id
+        - name
+        - price
+        - imageUrl
+        - category
+        - sellerId
+        - sellerName
+        - sellerRating
+        - deliveryType
+        - inStock
+        - rating
+        - reviewCount
+        - isDigital
+        - createdAt
+
+    ProductList:
+      type: object
+      properties:
+        products:
+          type: array
+          items:
+            $ref: "#/components/schemas/Product"
+        total:
+          type: integer
+      required:
+        - products
+        - total
+
+    CreateProductBody:
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        price:
+          type: number
+        originalPrice:
+          type: number
+        imageUrl:
+          type: string
+        category:
+          type: string
+        sellerId:
+          type: integer
+        deliveryType:
+          type: string
+          enum: [same_day, one_day, standard, digital]
+        inStock:
+          type: boolean
+        isDigital:
+          type: boolean
+        section:
+          type: string
+      required:
+        - name
+        - price
+        - category
+        - sellerId
+        - deliveryType
+
+    ProductStats:
+      type: object
+      properties:
+        totalProducts:
+          type: integer
+        trending:
+          type: integer
+        newArrivals:
+          type: integer
+        digital:
+          type: integer
+        categories:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+              count:
+                type: integer
+            required:
+              - name
+              - count
+      required:
+        - totalProducts
+        - trending
+        - newArrivals
+        - digital
+        - categories
+
+    Seller:
+      type: object
+      properties:
+        id:
+          type: integer
+        storeName:
+          type: string
+        description:
+          type: string
+        ownerName:
+          type: string
+        email:
+          type: string
+        logoUrl:
+          type: string
+        rating:
+          type: number
+        totalSales:
+          type: integer
+        isVerified:
+          type: boolean
+        joinedAt:
+          type: string
+        categories:
+          type: array
+          items:
+            type: string
+      required:
+        - id
+        - storeName
+        - ownerName
+        - email
+        - rating
+        - totalSales
+        - isVerified
+        - joinedAt
+        - categories
+
+    SellerList:
+      type: object
+      properties:
+        sellers:
+          type: array
+          items:
+            $ref: "#/components/schemas/Seller"
+        total:
+          type: integer
+      required:
+        - sellers
+        - total
+
+    CreateSellerBody:
+      type: object
+      properties:
+        storeName:
+          type: string
+        description:
+          type: string
+        ownerName:
+          type: string
+        email:
+          type: string
+        logoUrl:
+          type: string
+        categories:
+          type: array
+          items:
+            type: string
+      required:
+        - storeName
+        - ownerName
+        - email
+
+    StaffMember:
+      type: object
+      properties:
+        id:
+          type: integer
+        sellerId:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+        roleId:
+          type: integer
+        roleName:
+          type: string
+        permissions:
+          type: array
+          items:
+            type: string
+        joinedAt:
+          type: string
+      required:
+        - id
+        - sellerId
+        - name
+        - email
+        - roleId
+        - roleName
+        - permissions
+        - joinedAt
+
+    StaffList:
+      type: object
+      properties:
+        staff:
+          type: array
+          items:
+            $ref: "#/components/schemas/StaffMember"
+        total:
+          type: integer
+      required:
+        - staff
+        - total
+
+    CreateStaffBody:
+      type: object
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        roleId:
+          type: integer
+      required:
+        - name
+        - email
+        - roleId
+
+    SellerDashboard:
+      type: object
+      properties:
+        totalRevenue:
+          type: number
+        totalOrders:
+          type: integer
+        totalProducts:
+          type: integer
+        pendingOrders:
+          type: integer
+        recentOrders:
+          type: array
+          items:
+            $ref: "#/components/schemas/Order"
+        revenueByMonth:
+          type: array
+          items:
+            type: object
+            properties:
+              month:
+                type: string
+              revenue:
+                type: number
+            required:
+              - month
+              - revenue
+        topProducts:
+          type: array
+          items:
+            $ref: "#/components/schemas/Product"
+      required:
+        - totalRevenue
+        - totalOrders
+        - totalProducts
+        - pendingOrders
+        - recentOrders
+        - revenueByMonth
+        - topProducts
+
+    Category:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        slug:
+          type: string
+        icon:
+          type: string
+        productCount:
+          type: integer
+      required:
+        - id
+        - name
+        - slug
+        - icon
+        - productCount
+
+    CategoryList:
+      type: object
+      properties:
+        categories:
+          type: array
+          items:
+            $ref: "#/components/schemas/Category"
+      required:
+        - categories
+
+    Order:
+      type: object
+      properties:
+        id:
+          type: integer
+        buyerName:
+          type: string
+        buyerEmail:
+          type: string
+        sellerId:
+          type: integer
+        sellerName:
+          type: string
+        productId:
+          type: integer
+        productName:
+          type: string
+        quantity:
+          type: integer
+        totalAmount:
+          type: number
+        status:
+          type: string
+          enum: [pending, processing, shipped, delivered, cancelled]
+        deliveryAddress:
+          type: string
+        trackingId:
+          type: string
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+      required:
+        - id
+        - buyerName
+        - buyerEmail
+        - sellerId
+        - sellerName
+        - productId
+        - productName
+        - quantity
+        - totalAmount
+        - status
+        - createdAt
+        - updatedAt
+
+    OrderList:
+      type: object
+      properties:
+        orders:
+          type: array
+          items:
+            $ref: "#/components/schemas/Order"
+        total:
+          type: integer
+      required:
+        - orders
+        - total
+
+    CreateOrderBody:
+      type: object
+      properties:
+        buyerName:
+          type: string
+        buyerEmail:
+          type: string
+        sellerId:
+          type: integer
+        productId:
+          type: integer
+        quantity:
+          type: integer
+        deliveryAddress:
+          type: string
+      required:
+        - buyerName
+        - buyerEmail
+        - sellerId
+        - productId
+        - quantity
+
+    UpdateOrderStatusBody:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [pending, processing, shipped, delivered, cancelled]
+      required:
+        - status
+
+    Service:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+        category:
+          type: string
+          enum: [freelance, consulting, manpower, digital, other]
+        sellerId:
+          type: integer
+        sellerName:
+          type: string
+        sellerRating:
+          type: number
+        price:
+          type: number
+        priceType:
+          type: string
+          enum: [fixed, hourly, project]
+        imageUrl:
+          type: string
+        deliveryDays:
+          type: integer
+        rating:
+          type: number
+        reviewCount:
+          type: integer
+        createdAt:
+          type: string
+      required:
+        - id
+        - title
+        - description
+        - category
+        - sellerId
+        - sellerName
+        - sellerRating
+        - price
+        - priceType
+        - deliveryDays
+        - rating
+        - reviewCount
+        - createdAt
+
+    ServiceList:
+      type: object
+      properties:
+        services:
+          type: array
+          items:
+            $ref: "#/components/schemas/Service"
+        total:
+          type: integer
+      required:
+        - services
+        - total
+
+    CreateServiceBody:
+      type: object
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        category:
+          type: string
+          enum: [freelance, consulting, manpower, digital, other]
+        sellerId:
+          type: integer
+        price:
+          type: number
+        priceType:
+          type: string
+          enum: [fixed, hourly, project]
+        imageUrl:
+          type: string
+        deliveryDays:
+          type: integer
+      required:
+        - title
+        - description
+        - category
+        - sellerId
+        - price
+        - priceType
+        - deliveryDays
+
+    JoiChatBody:
+      type: object
+      properties:
+        message:
+          type: string
+        sessionId:
+          type: string
+        context:
+          type: string
+      required:
+        - message
+
+    JoiChatResponse:
+      type: object
+      properties:
+        reply:
+          type: string
+        sessionId:
+          type: string
+        suggestions:
+          type: array
+          items:
+            type: string
+      required:
+        - reply
+        - sessionId
+
+    Role:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        description:
+          type: string
+        permissions:
+          type: array
+          items:
+            type: string
+        level:
+          type: integer
+      required:
+        - id
+        - name
+        - description
+        - permissions
+        - level
+
+    RoleList:
+      type: object
+      properties:
+        roles:
+          type: array
+          items:
+            $ref: "#/components/schemas/Role"
+      required:
+        - roles
+
+    MarketplaceStats:
+      type: object
+      properties:
+        totalSellers:
+          type: integer
+        totalProducts:
+          type: integer
+        totalOrders:
+          type: integer
+        totalServices:
+          type: integer
+        activeCategories:
+          type: integer
+        gmv:
+          type: number
+        topCategories:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+              count:
+                type: integer
+              revenue:
+                type: number
+            required:
+              - name
+              - count
+              - revenue
+      required:
+        - totalSellers
+        - totalProducts
+        - totalOrders
+        - totalServices
+        - activeCategories
+        - gmv
+        - topCategories

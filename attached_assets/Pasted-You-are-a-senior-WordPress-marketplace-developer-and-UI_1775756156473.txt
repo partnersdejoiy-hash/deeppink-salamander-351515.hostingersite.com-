@@ -1,0 +1,348 @@
+You are a senior WordPress marketplace developer and UI/UX engineer.
+
+You are working on the DEJOIY marketplace.
+
+IMPORTANT RULE:
+
+Do NOT break the existing theme or plugins.
+
+Do NOT replace theme files.
+
+Do NOT modify WooCommerce core files.
+
+All improvements must be done safely using:
+
+Child theme modifications
+Custom CSS
+Custom JavaScript
+WordPress hooks and filters
+Additional custom plugin if required
+
+---
+
+CURRENT STACK
+
+WordPress
+WooCommerce
+WCFM Marketplace Plugin
+XStore (8Theme)
+
+The marketplace must continue working perfectly with these systems.
+
+---
+
+PRIMARY GOAL
+
+Upgrade the existing marketplace UI to look like a premium global commerce platform.
+
+The platform should look futuristic, modern and unique.
+
+It should NOT look like a copy of Amazon.
+
+---
+
+BRANDING
+
+Use the official Dejoiy logo everywhere.
+
+Use the Dejoiy favicon.
+
+Remove placeholder logos.
+
+Remove the "Dejoiy App" option from navigation.
+
+Navigation menu should include:
+
+All Departments
+Marketplace
+Library
+Express
+Become a Seller
+Help Center
+
+---
+
+HOMEPAGE HERO SECTION
+
+Improve the hero section without replacing the theme layout.
+
+Use the Joi mascot image.
+
+Place Joi in the hero area.
+
+Add subtle animations:
+
+Floating animation
+Blinking eyes
+Small waving animation
+
+Make Joi slightly react to cursor movement.
+
+Example:
+
+Joi moves slightly toward cursor position.
+
+---
+
+HERO BACKGROUND
+
+Create a premium gradient background.
+
+Colors:
+
+Deep royal blue
+Electric cyan
+Soft glowing stars or particles
+
+Add subtle particle animation.
+
+---
+
+HERO TEXT
+
+Headline:
+
+India's Marketplace Powered by Joy
+
+Subtitle:
+
+You + Joy = Dejoiy
+
+Description:
+
+Discover millions of products from verified sellers, enjoy fast delivery and explore services and digital marketplaces built for India.
+
+Buttons:
+
+Shop Marketplace
+Sell on Dejoiy
+
+---
+
+FEATURE BADGES NEAR JOI
+
+Add floating badges:
+
+Fast Delivery
+Best Price Guarantee
+Verified Sellers
+Top Rated Stores
+
+---
+
+SMART PRODUCT SECTIONS
+
+Below the hero section create dynamic WooCommerce sections.
+
+Trending Products
+Best Sellers
+New Arrivals
+Editor's Picks
+
+These must automatically load WooCommerce products.
+
+Do NOT use static products.
+
+---
+
+PRODUCT CARD IMPROVEMENTS
+
+Improve product cards using CSS.
+
+Add:
+
+Soft shadow
+Hover animation
+Rounded corners
+Quick add to cart
+Seller rating badge
+
+---
+
+DEJOIY ECOSYSTEM SECTION
+
+Create a section explaining the platform.
+
+Cards:
+
+Marketplace
+Express Delivery
+Dejoiy Library
+Services Marketplace
+
+Each card should have icon + animation.
+
+---
+
+DEJOIY EXPRESS SECTION
+
+Create a delivery themed section.
+
+Show:
+
+Same day delivery
+1 day delivery
+Verified sellers
+
+---
+
+DEJOIY LIBRARY SECTION
+
+Create a digital reading area.
+
+Users can:
+
+Buy ebooks
+Read inside browser
+
+Sellers can sell digital books.
+
+---
+
+SERVICES MARKETPLACE
+
+Create a service category.
+
+Allow sellers to list:
+
+Freelance services
+Consulting
+Manpower
+Digital services
+
+---
+
+SELLER PROMOTION
+
+Add a section encouraging sellers to join.
+
+Headline:
+
+Start Selling on Dejoiy
+
+Benefits:
+
+Low commission
+Large customer base
+Easy onboarding
+
+Add button:
+
+Become a Seller
+
+---
+
+AI ASSISTANT
+
+Add a floating AI assistant icon using Joi.
+
+Joi appears bottom right.
+
+When clicked it opens chat.
+
+The AI assistant should use OpenAI API.
+
+Joi should:
+
+Help customers shop
+Guide sellers
+Explain marketplace features
+Help users find products
+Answer help questions
+
+The AI should continuously learn from marketplace data and conversation logs.
+
+---
+
+HELP CENTER
+
+Create a Help Center.
+
+Accessible from navigation.
+
+Sections:
+
+Orders
+Returns
+Payments
+Seller help
+Delivery help
+Account issues
+
+Include search bar.
+
+---
+
+404 PAGE
+
+Improve the 404 page.
+
+Add Joi mascot.
+
+Text:
+
+Oops! Joi couldn't find that page.
+
+Buttons:
+
+Back to Home
+Browse Marketplace
+Help Center
+
+---
+
+ANIMATIONS
+
+Use lightweight animations only.
+
+Libraries allowed:
+
+Lottie
+GSAP
+
+Animations should include:
+
+Hero animations
+Hover effects
+Product card interactions
+Joi mascot movements
+
+---
+
+PERFORMANCE
+
+Ensure website remains fast.
+
+Use:
+
+Lazy loading images
+Optimized SVG icons
+Minimal JavaScript
+
+---
+
+RESPONSIVE DESIGN
+
+The marketplace must work perfectly on:
+
+Mobile phones
+Tablets
+Laptops
+Desktop screens
+
+---
+
+FINAL RESULT
+
+The marketplace must look like a premium technology platform built by a professional engineering team.
+
+The design must feel unique to Dejoiy and powered by Joi AI assistant.
+
+The system must remain fully compatible with:
+
+WordPress
+WooCommerce
+WCFM
+XStore theme.
+
+Do NOT break theme functionality.
